@@ -17,15 +17,18 @@ class BinarySearchTree:
             
         temp = self.root
         while True:
+            if(data == temp.data):
+                return False
+
             if(data < temp.data):
                 if(temp.left is None):
                     temp.left = new_node
-                    break
+                    return True
                 temp = temp.left
             else:
                 if(temp.right is None):
                     temp.right = new_node
-                    break
+                    return True
                 temp = temp.right
                 
     def contains(self, data):
